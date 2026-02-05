@@ -1,0 +1,19 @@
+@model List<Course>
+@{
+    ViewData["Title"] = "Courses List";
+}
+
+<div class="card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Courses List</h5>
+        <a asp-action="CreateCourse" class="btn btn-primary">
+            Create New Course
+        </a>
+    </div>
+
+    @await Html.PartialAsync("Partials/_CoursesTable", Model)
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/index.js"></script>
+}

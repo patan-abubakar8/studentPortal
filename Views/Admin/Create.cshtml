@@ -1,0 +1,67 @@
+@model StudentPortalSystem.Models.Course
+
+@{
+    bool isEdit = Model != null && Model.CourseId > 0;
+}
+
+<h5 class="mb-3">
+    @(isEdit ? "Edit Course" : "Create Course")
+</h5>
+
+<form id="courseForm" novalidate>
+    @Html.AntiForgeryToken()
+
+    <!-- REQUIRED: hidden CourseId -->
+    <input type="hidden" asp-for="CourseId" />
+
+    <!-- COURSE NAME -->
+    <input asp-for="CourseName"
+           class="form-control mb-2"
+           placeholder="Course Name" />
+
+    <!-- DESCRIPTION -->
+    <textarea asp-for="Description"
+              class="form-control mb-2"
+              rows="3"
+              placeholder="Course Description"></textarea>
+
+    <!-- NO OF DAYS -->
+    <input asp-for="NoOfDays"
+           class="form-control mb-2"
+           placeholder="No of days in week"
+           type="number"
+           min="1" />
+
+    <!-- COURSE MESSAGE -->
+    <div id="courseMessage" class="mt-2 small d-none"></div>
+
+    <div class="mt-3">
+        <button type="button"
+                class="btn btn-primary"
+                id="saveCourseBtn">
+            Save Course
+        </button>
+    </div>
+</form>
+
+<hr class="my-4" />
+
+<h6 class="mb-2">Add Schedule</h6>
+
+<!-- SCHEDULE FORM -->
+@await Html.PartialAsync("Partials/_ScheduleForm")
+
+<!-- SCHEDULE MESSAGE -->
+<div id="scheduleMessage" class="mt-2 small d-none"></div>
+
+<!-- SCHEDULE LIST -->
+<div id="scheduleList" class="mt-3">
+    @await Html.PartialAsync(
+        "Partials/_ScheduleTable",
+        Model?.CourseSchedules ?? Enumerable.Empty<StudentPortalSystem.Models.CourseSchedule>()
+    )
+</div>
+
+@section Scripts {
+    <script src="~/js/admin/create.js"></script>
+}
